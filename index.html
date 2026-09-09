@@ -1,0 +1,2976 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Saranya S - Voice Phishing Detection System using AI, NLP and Machine Learning">
+
+    <title>
+        Saranya S | Voice Phishing Detection System
+    </title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family: "Inter", sans-serif;
+
+            background: #070b17;
+
+            color: #f5f7fb;
+
+            line-height: 1.6;
+
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        /* =========================================
+           VARIABLES
+        ========================================= */
+
+        :root {
+
+            --bg: #070b17;
+
+            --bg-light: #0a1020;
+
+            --card: #0d1425;
+
+            --card-light: #111a2e;
+
+            --border: #253149;
+
+            --text: #f5f7fb;
+
+            --muted: #8995ad;
+
+            --cyan: #00d9ff;
+
+            --purple: #8b7cff;
+
+            --green: #4ade80;
+
+            --red: #f87171;
+
+        }
+
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+
+        .navbar {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            z-index: 1000;
+
+            padding: 18px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            background: rgba(7, 11, 23, 0.88);
+
+            backdrop-filter: blur(16px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+
+        }
+
+
+        .logo {
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.5px;
+
+        }
+
+
+        .logo span {
+            color: var(--cyan);
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 28px;
+
+            align-items: center;
+
+        }
+
+
+        .nav-links a {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: var(--cyan);
+
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+
+            min-height: 100vh;
+
+            padding: 150px 8% 100px;
+
+            display: flex;
+
+            align-items: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+        .hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+
+            height: 500px;
+
+            background: rgba(0,217,255,0.08);
+
+            border-radius: 50%;
+
+            filter: blur(100px);
+
+            top: 10%;
+
+            right: 5%;
+
+        }
+
+
+        .hero-content {
+
+            max-width: 900px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .hero-label {
+
+            display: inline-block;
+
+            padding: 8px 14px;
+
+            border: 1px solid rgba(0,217,255,0.3);
+
+            border-radius: 30px;
+
+            color: var(--cyan);
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 25px;
+
+            background: rgba(0,217,255,0.05);
+
+        }
+
+
+        .hero h1 {
+
+            font-size: clamp(42px, 7vw, 82px);
+
+            line-height: 1.05;
+
+            letter-spacing: -3px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .hero h1 span {
+
+            background: linear-gradient(
+                90deg,
+                var(--cyan),
+                var(--purple)
+            );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+        }
+
+
+        .hero-description {
+
+            max-width: 700px;
+
+            color: var(--muted);
+
+            font-size: 17px;
+
+            line-height: 1.8;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .hero-buttons {
+
+            display: flex;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .btn {
+
+            padding: 13px 22px;
+
+            border-radius: 9px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+
+        }
+
+
+        .btn-primary {
+
+            background: var(--cyan);
+
+            color: #031018;
+
+        }
+
+
+        .btn-primary:hover {
+
+            transform: translateY(-3px);
+
+        }
+
+
+        .btn-secondary {
+
+            border: 1px solid var(--border);
+
+            color: var(--text);
+
+            background: var(--card);
+
+        }
+
+
+        .btn-secondary:hover {
+
+            border-color: var(--cyan);
+
+            color: var(--cyan);
+
+        }
+
+
+        /* =========================================
+           COMMON SECTION
+        ========================================= */
+
+        section {
+
+            padding: 110px 8%;
+
+        }
+
+
+        .section-heading {
+
+            max-width: 750px;
+
+            margin: 0 auto 55px;
+
+            text-align: center;
+
+        }
+
+
+        .section-label {
+
+            color: var(--cyan);
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .section-heading h2 {
+
+            font-size: clamp(30px, 5vw, 48px);
+
+            line-height: 1.15;
+
+            letter-spacing: -1.5px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .section-heading h2 span {
+
+            color: var(--cyan);
+
+        }
+
+
+        .section-intro {
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+        }
+
+
+        /* =========================================
+           ABOUT PROJECT
+        ========================================= */
+
+        .about-project {
+
+            background: var(--bg-light);
+
+        }
+
+
+        .about-grid {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1.2fr 0.8fr;
+
+            gap: 30px;
+
+        }
+
+
+        .glass-card {
+
+            padding: 35px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 20px;
+
+        }
+
+
+        .glass-card h3 {
+
+            font-size: 20px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .glass-card p {
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+        }
+
+
+        .project-points {
+
+            display: grid;
+
+            gap: 15px;
+
+        }
+
+
+        .point {
+
+            padding: 18px;
+
+            background: #10192b;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+        }
+
+
+        .point strong {
+
+            display: block;
+
+            font-size: 13px;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .point span {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================
+           WORKFLOW
+        ========================================= */
+
+        .workflow {
+
+            background: var(--bg);
+
+        }
+
+
+        .workflow-grid {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        .workflow-card {
+
+            padding: 25px 18px;
+
+            text-align: center;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .workflow-card:hover {
+
+            transform: translateY(-7px);
+
+            border-color: var(--cyan);
+
+        }
+
+
+        .workflow-number {
+
+            color: var(--cyan);
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .workflow-icon {
+
+            font-size: 28px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .workflow-card h3 {
+
+            font-size: 15px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .workflow-card p {
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+        }
+
+
+        /* =========================================
+           FEATURES
+        ========================================= */
+
+        .features {
+
+            background: var(--bg-light);
+
+        }
+
+
+        .features-grid {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .feature-card {
+
+            padding: 30px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .feature-card:hover {
+
+            transform: translateY(-6px);
+
+            border-color: var(--cyan);
+
+        }
+
+
+        .feature-icon {
+
+            font-size: 27px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .feature-card h3 {
+
+            font-size: 17px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .feature-card p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* =========================================
+           TECHNOLOGY
+        ========================================= */
+
+        .technology {
+
+            background: var(--bg);
+
+        }
+
+
+        .tech-container {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: grid;
+
+            gap: 20px;
+
+        }
+
+
+        .tech-category {
+
+            padding: 28px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+        }
+
+
+        .tech-category h3 {
+
+            font-size: 15px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .tech-list {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+        }
+
+
+        .tech-list span {
+
+            padding: 8px 13px;
+
+            background: #151e33;
+
+            border: 1px solid #2b3852;
+
+            border-radius: 7px;
+
+            color: #b9c3d6;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =========================================
+           ARCHITECTURE
+        ========================================= */
+
+        .architecture {
+
+            background: var(--bg-light);
+
+        }
+
+
+        .architecture-flow {
+
+            max-width: 850px;
+
+            margin: auto;
+
+        }
+
+
+        .architecture-step {
+
+            display: flex;
+
+            gap: 18px;
+
+            align-items: stretch;
+
+        }
+
+
+        .architecture-number {
+
+            width: 52px;
+
+            min-width: 52px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            color: var(--cyan);
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+        }
+
+
+        .architecture-box {
+
+            flex: 1;
+
+            display: flex;
+
+            gap: 20px;
+
+            align-items: center;
+
+            padding: 23px 27px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .architecture-box:hover {
+
+            transform: translateX(5px);
+
+            border-color: var(--cyan);
+
+        }
+
+
+        .architecture-icon {
+
+            width: 50px;
+
+            min-width: 50px;
+
+            height: 50px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background: #151e33;
+
+            border-radius: 12px;
+
+            font-size: 24px;
+
+        }
+
+
+        .architecture-box h3 {
+
+            font-size: 16px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .architecture-box p {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+        }
+
+
+        .architecture-arrow {
+
+            text-align: center;
+
+            height: 42px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            color: var(--cyan);
+
+            font-size: 22px;
+
+        }
+
+
+        .architecture-results {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 20px;
+
+            padding-left: 70px;
+
+        }
+
+
+        .result {
+
+            padding: 25px;
+
+            background: var(--card);
+
+            border-radius: 16px;
+
+            border: 1px solid var(--border);
+
+        }
+
+
+        .result.safe {
+
+            border-color: rgba(74,222,128,0.3);
+
+        }
+
+
+        .result.phishing {
+
+            border-color: rgba(248,113,113,0.3);
+
+        }
+
+
+        .result h3 {
+
+            font-size: 17px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .result p {
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+        }
+
+
+        .safe h3 {
+
+            color: var(--green);
+
+        }
+
+
+        .phishing h3 {
+
+            color: var(--red);
+
+        }
+
+
+        /* =========================================
+           DEMO
+        ========================================= */
+
+        .demo {
+
+            background: var(--bg);
+
+        }
+
+
+        .demo-gallery {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 25px;
+
+        }
+
+
+        .demo-card {
+
+            overflow: hidden;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .demo-card:hover {
+
+            transform: translateY(-6px);
+
+            border-color: var(--cyan);
+
+        }
+
+
+        .demo-image {
+
+            height: 350px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background: #050812;
+
+            overflow: hidden;
+
+        }
+
+
+        .demo-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+        }
+
+
+        .demo-info {
+
+            padding: 25px;
+
+        }
+
+
+        .demo-number {
+
+            color: var(--cyan);
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .demo-info h3 {
+
+            font-size: 17px;
+
+            margin: 8px 0;
+
+        }
+
+
+        .demo-info p {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* =========================================
+           RESULTS
+        ========================================= */
+
+        .results {
+
+            background: var(--bg-light);
+
+        }
+
+
+        .results-grid {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .result-card {
+
+            padding: 30px;
+
+            text-align: center;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+        }
+
+
+        .result-card .big {
+
+            font-size: 30px;
+
+            font-weight: 800;
+
+            color: var(--cyan);
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .result-card h3 {
+
+            font-size: 15px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .result-card p {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================
+           RESEARCH
+        ========================================= */
+
+        .research {
+
+            background: var(--bg);
+
+        }
+
+
+        .research-card {
+
+            max-width: 900px;
+
+            margin: auto;
+
+            padding: 40px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 20px;
+
+            text-align: center;
+
+        }
+
+
+        .research-card .tag {
+
+            color: var(--cyan);
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .research-card h3 {
+
+            font-size: 22px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .research-card p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+        }
+
+
+        /* =========================================
+           ABOUT ME
+        ========================================= */
+
+        .about-me {
+
+            background: var(--bg-light);
+
+        }
+
+
+        .about-me-container {
+
+            max-width: 900px;
+
+            margin: auto;
+
+            text-align: center;
+
+        }
+
+
+        .about-me-container h3 {
+
+            font-size: 30px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .about-me-container .role {
+
+            color: var(--cyan);
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .about-me-container p {
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.9;
+
+            max-width: 750px;
+
+            margin: auto;
+
+        }
+
+
+        .career-tags {
+
+            margin-top: 30px;
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+        }
+
+
+        .career-tags span {
+
+            padding: 9px 14px;
+
+            background: #151e33;
+
+            border: 1px solid var(--border);
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            color: #c3cbda;
+
+        }
+
+
+        /* =========================================
+           CONTACT
+        ========================================= */
+
+        .contact {
+
+            background: var(--bg);
+
+        }
+
+
+        .contact-card {
+
+            max-width: 850px;
+
+            margin: auto;
+
+            padding: 45px;
+
+            text-align: center;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 22px;
+
+        }
+
+
+        .contact-card h3 {
+
+            font-size: 28px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .contact-card p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .contact-links {
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+        }
+
+
+        .contact-link {
+
+            padding: 12px 18px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 9px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+
+        }
+
+
+        .contact-link:hover {
+
+            color: var(--cyan);
+
+            border-color: var(--cyan);
+
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+
+            padding: 35px 8%;
+
+            background: #050812;
+
+            border-top: 1px solid var(--border);
+
+            text-align: center;
+
+        }
+
+
+        footer h3 {
+
+            font-size: 15px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        footer p {
+
+            color: #657188;
+
+            font-size: 10px;
+
+        }
+
+
+        /* =========================================
+           ANIMATION
+        ========================================= */
+
+        .fade-up {
+
+            animation: fadeUp 0.9s ease both;
+
+        }
+
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(20px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+
+                display: none;
+
+            }
+
+
+            .about-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .workflow-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .features-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .results-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            section {
+
+                padding: 80px 5%;
+
+            }
+
+
+            .hero {
+
+                padding: 130px 5% 80px;
+
+            }
+
+
+            .hero h1 {
+
+                letter-spacing: -2px;
+
+            }
+
+
+            .hero-description {
+
+                font-size: 14px;
+
+            }
+
+
+            .workflow-grid,
+
+            .features-grid,
+
+            .results-grid,
+
+            .demo-gallery {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .architecture-step {
+
+                gap: 8px;
+
+            }
+
+
+            .architecture-number {
+
+                width: 38px;
+
+                min-width: 38px;
+
+                font-size: 9px;
+
+            }
+
+
+            .architecture-box {
+
+                padding: 20px;
+
+            }
+
+
+            .architecture-results {
+
+                grid-template-columns: 1fr;
+
+                padding-left: 46px;
+
+            }
+
+
+            .demo-image {
+
+                height: 320px;
+
+            }
+
+
+            .research-card,
+
+            .contact-card {
+
+                padding: 30px 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         NAVIGATION
+    ========================================= -->
+
+    <nav class="navbar">
+
+        <a href="#home" class="logo">
+            Saranya<span>.</span>
+        </a>
+
+
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#project">Project</a>
+
+            <a href="#workflow">Workflow</a>
+
+            <a href="#features">Features</a>
+
+            <a href="#technology">Technology</a>
+
+            <a href="#architecture">Architecture</a>
+
+            <a href="#demo">Demo</a>
+
+            <a href="#about">About</a>
+
+            <a href="#contact">Contact</a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================================
+         HERO
+    ========================================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content fade-up">
+
+            <div class="hero-label">
+                AI • NLP • MACHINE LEARNING
+            </div>
+
+
+            <h1>
+
+                Voice Phishing
+
+                <br>
+
+                Detection
+
+                <br>
+
+                <span>System</span>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                An AI-powered system designed to identify
+                potentially fraudulent voice conversations
+                using speech recognition, natural language
+                processing and machine learning.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="#demo"
+                   class="btn btn-primary">
+
+                    View Project Demo
+
+                </a>
+
+
+                <a href="#contact"
+                   class="btn btn-secondary">
+
+                    Contact Me
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         ABOUT PROJECT
+    ========================================= -->
+
+    <section class="about-project" id="project">
+
+        <div class="section-heading">
+
+            <p class="section-label">
+                ABOUT THE PROJECT
+            </p>
+
+            <h2>
+                Turning Suspicious Voice
+                <span>into Insight</span>
+            </h2>
+
+            <p class="section-intro">
+
+                The Voice Phishing Detection System analyzes
+                suspicious call content and classifies it as
+                potentially safe or phishing using AI and
+                machine learning techniques.
+
+            </p>
+
+        </div>
+
+
+        <div class="about-grid">
+
+
+            <div class="glass-card">
+
+                <h3>
+                    Project Overview
+                </h3>
+
+                <p>
+
+                    The system combines speech recognition,
+                    natural language processing and machine
+                    learning to analyze suspicious voice
+                    communication. Voice input can be converted
+                    into text, processed and passed through a
+                    trained classification model.
+
+                    <br><br>
+
+                    The project includes an Android application
+                    for user interaction and a FastAPI backend
+                    for machine learning predictions.
+
+                </p>
+
+            </div>
+
+
+            <div class="project-points">
+
+                <div class="point">
+
+                    <strong>
+                        Problem
+                    </strong>
+
+                    <span>
+                        Detect suspicious voice-based phishing
+                        attempts.
+                    </span>
+
+                </div>
+
+
+                <div class="point">
+
+                    <strong>
+                        Solution
+                    </strong>
+
+                    <span>
+                        Combine speech recognition, NLP and ML
+                        classification.
+                    </span>
+
+                </div>
+
+
+                <div class="point">
+
+                    <strong>
+                        Output
+                    </strong>
+
+                    <span>
+                        Safe or phishing classification with
+                        warning feedback.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         WORKFLOW
+    ========================================= -->
+
+    <section class="workflow" id="workflow">
+
+        <div class="section-heading">
+
+            <p class="section-label">
+                HOW IT WORKS
+            </p>
+
+            <h2>
+                From Voice to
+                <span>Detection</span>
+            </h2>
+
+            <p class="section-intro">
+
+                The system follows a sequence of speech,
+                language and machine learning processing steps.
+
+            </p>
+
+        </div>
+
+
+        <div class="workflow-grid">
+
+
+            <div class="workflow-card">
+
+                <div class="workflow-number">
+                    01
+                </div>
+
+                <div class="workflow-icon">
+                    🎙️
+                </div>
+
+                <h3>
+                    Voice Input
+                </h3>
+
+                <p>
+                    User provides suspicious call content.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-card">
+
+                <div class="workflow-number">
+                    02
+                </div>
+
+                <div class="workflow-icon">
+                    📝
+                </div>
+
+                <h3>
+                    Speech Recognition
+                </h3>
+
+                <p>
+                    Voice is converted into text.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-card">
+
+                <div class="workflow-number">
+                    03
+                </div>
+
+                <div class="workflow-icon">
+                    🔤
+                </div>
+
+                <h3>
+                    NLP Processing
+                </h3>
+
+                <p>
+                    Text is prepared for analysis.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-card">
+
+                <div class="workflow-number">
+                    04
+                </div>
+
+                <div class="workflow-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Feature Extraction
+                </h3>
+
+                <p>
+                    TF-IDF converts text into numerical features.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-card">
+
+                <div class="workflow-number">
+                    05
+                </div>
+
+                <div class="workflow-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    ML Prediction
+                </h3>
+
+                <p>
+                    Logistic Regression produces the classification.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         FEATURES
+    ========================================= -->
+
+    <section class="features" id="features">
+
+        <div class="section-heading">
+
+            <p class="section-label">
+                KEY FEATURES
+            </p>
+
+            <h2>
+                Built for
+                <span>Real-World Protection</span>
+            </h2>
+
+        </div>
+
+
+        <div class="features-grid">
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🎙️
+                </div>
+
+                <h3>
+                    Voice Input
+                </h3>
+
+                <p>
+                    Supports voice-based interaction and
+                    suspicious call content analysis.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🌐
+                </div>
+
+                <h3>
+                    Multilingual Support
+                </h3>
+
+                <p>
+                    Designed to work with English, Tamil
+                    and Hindi language inputs.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    Machine Learning
+                </h3>
+
+                <p>
+                    Uses NLP features and a trained
+                    classification model.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ⚠️
+                </div>
+
+                <h3>
+                    Phishing Alert
+                </h3>
+
+                <p>
+                    Provides warning feedback when suspicious
+                    content is classified as phishing.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📱
+                </div>
+
+                <h3>
+                    Android Application
+                </h3>
+
+                <p>
+                    Provides a mobile interface for analyzing
+                    suspicious voice or text content.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ⚡
+                </div>
+
+                <h3>
+                    FastAPI Backend
+                </h3>
+
+                <p>
+                    Connects the application with the machine
+                    learning prediction service.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         TECHNOLOGY
+    ========================================= -->
+
+    <section class="technology" id="technology">
+
+        <div class="section-heading">
+
+            <p class="section-label">
+                TECHNOLOGY STACK
+            </p>
+
+            <h2>
+                Tools Behind the
+                <span>System</span>
+            </h2>
+
+        </div>
+
+
+        <div class="tech-container">
+
+
+            <div class="tech-category">
+
+                <h3>
+                    Programming & Development
+                </h3>
+
+                <div class="tech-list">
+
+                    <span>Python</span>
+
+                    <span>Java</span>
+
+                    <span>HTML</span>
+
+                    <span>CSS</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="tech-category">
+
+                <h3>
+                    AI / NLP / Machine Learning
+                </h3>
+
+                <div class="tech-list">
+
+                    <span>Speech Recognition</span>
+
+                    <span>NLP</span>
+
+                    <span>TF-IDF</span>
+
+                    <span>Logistic Regression</span>
+
+                    <span>Scikit-learn</span>
+
+                    <span>NumPy</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="tech-category">
+
+                <h3>
+                    Application Development
+                </h3>
+
+                <div class="tech-list">
+
+                    <span>Tkinter</span>
+
+                    <span>Android Studio</span>
+
+                    <span>Java</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="tech-category">
+
+                <h3>
+                    Backend & Deployment
+                </h3>
+
+                <div class="tech-list">
+
+                    <span>FastAPI</span>
+
+                    <span>Uvicorn</span>
+
+                    <span>REST API</span>
+
+                    <span>Render</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         ARCHITECTURE
+    ========================================= -->
+
+    <section class="architecture" id="architecture">
+
+        <div class="section-heading">
+
+            <p class="section-label">
+                SYSTEM ARCHITECTURE
+            </p>
+
+            <h2>
+                From Voice Input to
+                <span>Security Decision</span>
+            </h2>
+
+            <p class="section-intro">
+
+                The complete processing pipeline transforms
+                voice or text input into a machine learning
+                classification.
+
+            </p>
+
+        </div>
+
+
+        <div class="architecture-flow">
+
+
+            <div class="architecture-step">
+
+                <div class="architecture-number">
+                    01
+                </div>
+
+                <div class="architecture-box">
+
+                    <div class="architecture-icon">
+                        🎙️
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Voice Input
+                        </h3>
+
+                        <p>
+                            User provides suspicious call
+                            text or voice input.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="architecture-arrow">
+                ↓
+            </div>
+
+
+            <div class="architecture-step">
+
+                <div class="architecture-number">
+                    02
+                </div>
+
+                <div class="architecture-box">
+
+                    <div class="architecture-icon">
+                        📝
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Speech Recognition
+                        </h3>
+
+                        <p>
+                            Speech is converted into text
+                            for further processing.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="architecture-arrow">
+                ↓
+            </div>
+
+
+            <div class="architecture-step">
+
+                <div class="architecture-number">
+                    03
+                </div>
+
+                <div class="architecture-box">
+
+                    <div class="architecture-icon">
+                        🔤
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            NLP Processing
+                        </h3>
+
+                        <p>
+                            Text is prepared and normalized
+                            for machine learning.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="architecture-arrow">
+                ↓
+            </div>
+
+
+            <div class="architecture-step">
+
+                <div class="architecture-number">
+                    04
+                </div>
+
+                <div class="architecture-box">
+
+                    <div class="architecture-icon">
+                        📊
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            TF-IDF Feature Extraction
+                        </h3>
+
+                        <p>
+                            Text is transformed into numerical
+                            features for classification.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="architecture-arrow">
+                ↓
+            </div>
+
+
+            <div class="architecture-step">
+
+                <div class="architecture-number">
+                    05
+                </div>
+
+                <div class="architecture-box">
+
+                    <div class="architecture-icon">
+                        🧠
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Logistic Regression
+                        </h3>
+
+                        <p>
+                            The trained model predicts whether
+                            the input is safe or phishing.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="architecture-arrow">
+                ↓
+            </div>
+
+
+            <div class="architecture-results">
+
+
+                <div class="result safe">
+
+                    <h3>
+                        ✓ SAFE
+                    </h3>
+
+                    <p>
+                        Input appears legitimate based on
+                        the model classification.
+                    </p>
+
+                </div>
+
+
+                <div class="result phishing">
+
+                    <h3>
+                        ! PHISHING
+                    </h3>
+
+                    <p>
+                        Suspicious content detected and
+                        a warning is displayed.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         DEMO
+    ========================================= -->
+
+    <section class="demo" id="demo">
+
+        <div class="section-heading">
+
+            <p class="section-label">
+                PROJECT DEMO
+            </p>
+
+            <h2>
+                See the System
+                <span>in Action</span>
+            </h2>
+
+            <p class="section-intro">
+
+                Screenshots from the Android application
+                and FastAPI backend demonstrate the
+                implemented system.
+
+            </p>
+
+        </div>
+
+
+        <div class="demo-gallery">
+
+
+            <div class="demo-card">
+
+                <div class="demo-image">
+
+                    <img src="images/app-home.png"
+                         alt="Voice Phishing Detection Android application">
+
+                </div>
+
+                <div class="demo-info">
+
+                    <span class="demo-number">
+                        01
+                    </span>
+
+                    <h3>
+                        Android Application
+                    </h3>
+
+                    <p>
+                        Main application interface for entering
+                        suspicious call text or using voice input.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="demo-card">
+
+                <div class="demo-image">
+
+                    <img src="images/phishing-alert.png"
+                         alt="Phishing warning alert">
+
+                </div>
+
+                <div class="demo-info">
+
+                    <span class="demo-number">
+                        02
+                    </span>
+
+                    <h3>
+                        Phishing Warning
+                    </h3>
+
+                    <p>
+                        The application displays a warning when
+                        suspicious content is classified as phishing.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="demo-card">
+
+                <div class="demo-image">
+
+                    <img src="images/fastapi.png"
+                         alt="FastAPI backend documentation">
+
+                </div>
+
+                <div class="demo-info">
+
+                    <span class="demo-number">
+                        03
+                    </span>
+
+                    <h3>
+                        FastAPI Backend
+                    </h3>
+
+                    <p>
+                        Backend API endpoint used to process
+                        prediction requests.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="demo-card">
+
+                <div class="demo-image">
+
+                    <img src="images/api-response.png"
+                         alt="Machine learning API prediction response">
+
+                </div>
+
+                <div class="demo-info">
+
+                    <span class="demo-number">
+                        04
+                    </span>
+
+                    <h3>
+                        Prediction Response
+                    </h3>
+
+                    <p>
+                        The API returns the classification result
+                        from the machine learning service.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         RESULTS
+    ========================================= -->
+
+    <section class="results">
+
+        <div class="section-heading">
+
+            <p class="section-label">
+                RESULTS & IMPACT
+            </p>
+
+            <h2>
+                What the Project
+                <span>Demonstrates</span>
+            </h2>
+
+        </div>
+
+
+        <div class="results-grid">
+
+
+            <div class="result-card">
+
+                <div class="big">
+                    AI
+                </div>
+
+                <h3>
+                    Automated Detection
+                </h3>
+
+                <p>
+                    Uses machine learning to classify
+                    suspicious communication.
+                </p>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <div class="big">
+                    NLP
+                </div>
+
+                <h3>
+                    Text Understanding
+                </h3>
+
+                <p>
+                    Converts conversational content into
+                    machine-readable features.
+                </p>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <div class="big">
+                    API
+                </div>
+
+                <h3>
+                    Application Integration
+                </h3>
+
+                <p>
+                    Connects the application interface with
+                    the prediction backend.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         RESEARCH
+    ========================================= -->
+
+    <section class="research">
+
+        <div class="section-heading">
+
+            <p class="section-label">
+                RESEARCH PUBLICATION
+            </p>
+
+            <h2>
+                From Project to
+                <span>Research</span>
+            </h2>
+
+        </div>
+
+
+        <div class="research-card">
+
+            <div class="tag">
+                PUBLISHED RESEARCH PAPER
+            </div>
+
+
+            <h3>
+                Voice Phishing Detection System
+                using NLP and ML
+            </h3>
+
+
+            <p>
+
+                Research based on the development of an
+                AI-assisted voice phishing detection system
+                using natural language processing and
+                machine learning techniques.
+
+                <br><br>
+
+                Published in IRJAEM, Volume 04, Issue 02,
+                February 2026.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         ABOUT ME
+    ========================================= -->
+
+    <section class="about-me" id="about">
+
+        <div class="section-heading">
+
+            <p class="section-label">
+                ABOUT ME
+            </p>
+
+            <h2>
+                Hello, I'm
+                <span>Saranya S</span>
+            </h2>
+
+        </div>
+
+
+        <div class="about-me-container">
+
+            <h3>
+                Aspiring Data Analyst
+            </h3>
+
+
+            <div class="role">
+                BE CSE Graduate • AI / ML Project Experience
+            </div>
+
+
+            <p>
+
+                I am a Computer Science Engineering graduate
+                with hands-on experience in Python, SQL-oriented
+                problem solving, data processing, machine
+                learning and application development.
+
+                <br><br>
+
+                Through my Voice Phishing Detection System,
+                I gained practical experience in transforming
+                unstructured language data into meaningful
+                information using NLP and machine learning.
+
+                <br><br>
+
+                I am currently building my skills toward a
+                career in Data Analytics, with a strong interest
+                in data-driven problem solving, visualization,
+                business insights and analytical thinking.
+
+            </p>
+
+
+            <div class="career-tags">
+
+                <span>
+                    Python
+                </span>
+
+                <span>
+                    SQL
+                </span>
+
+                <span>
+                    Data Analytics
+                </span>
+
+                <span>
+                    Machine Learning
+                </span>
+
+                <span>
+                    NLP
+                </span>
+
+                <span>
+                    Data Visualization
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         CONTACT
+    ========================================= -->
+
+    <section class="contact" id="contact">
+
+        <div class="section-heading">
+
+            <p class="section-label">
+                CONTACT
+            </p>
+
+            <h2>
+                Let's
+                <span>Connect</span>
+            </h2>
+
+            <p class="section-intro">
+
+                Interested in my project, skills or
+                potential opportunities? Feel free to
+                reach out.
+
+            </p>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <h3>
+                Saranya S
+            </h3>
+
+
+            <p>
+                Aspiring Data Analyst
+            </p>
+
+
+            <div class="contact-links">
+
+
+                <a class="contact-link"
+                   href="mailto:saranyasivasubramaniyam11@gmail.com">
+
+                    📧 Email Me
+
+                </a>
+
+
+                <a class="contact-link"
+                   href="https://www.linkedin.com/in/saranya-sivasubramaniyam-431529407"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    💼 LinkedIn
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+
+        <h3>
+            Saranya S
+        </h3>
+
+        <p>
+            Voice Phishing Detection System • AI • NLP • Machine Learning
+        </p>
+
+        <p style="margin-top: 8px;">
+            © 2026 Saranya S. All rights reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
